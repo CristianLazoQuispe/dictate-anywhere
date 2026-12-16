@@ -11,7 +11,7 @@ class Settings:
     """Configuration, read from `DICTATE_*` environment variables."""
 
     model: str = "mlx-community/whisper-large-v3-turbo"
-    prompt: str | None = None  # biases spelling and language, e.g. "I work with Kubernetes, PyTorch and SageMaker."
+    prompt: str | None = None  # biases spelling and language, e.g. "I work with Kubernetes, PyTorch and FastAPI."
     language: str | None = None  # e.g. "es"; None detects the language per phrase
     home: Path = Path.home() / ".cache/dictate"
 

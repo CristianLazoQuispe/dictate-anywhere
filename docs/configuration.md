@@ -20,7 +20,7 @@ Whisper spells names and jargon better when it has seen them. Write one natural 
 usually dictate in, that uses those words:
 
 ```bash
-export DICTATE_PROMPT="I work on Kubernetes, PyTorch and SageMaker; I review PRs in GitHub and tickets in Jira."
+export DICTATE_PROMPT="I work on Kubernetes, PyTorch and FastAPI; I review pull requests on GitHub and write notes in Obsidian."
 ```
 
 The prompt also nudges the language: a Spanish sentence makes Spanish transcriptions more likely when the language is
