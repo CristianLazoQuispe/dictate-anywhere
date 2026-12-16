@@ -5,6 +5,10 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- The menu bar shows the name next to the icon (`⚪ dictate`), so it is easy to tell apart from other icons.
+
 ## [0.2.0] - 2026-12-16
 
 ### Added

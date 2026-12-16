@@ -10,7 +10,7 @@ case $line in
   *loading*|*transcribing*|*starting*) icon="🟡" ;;
   *) icon="⚪" ;;
 esac
-echo "$icon"
+echo "$icon dictate"
 echo "---"
 echo "$line"
 if [[ $line == *"is off"* ]]; then
