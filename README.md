@@ -57,6 +57,8 @@ scripts/install.sh   # CLI + Whisper model + menu bar icon + Claude Code skill
 dictate on
 ```
 
+Only want the command? `uv tool install dictate-anywhere && dictate download && dictate on`.
+
 Grant **Microphone**, **Accessibility** and **Input Monitoring** to the Python the installer prints, then
 `dictate off && dictate on`. Details in [Installation](https://github.com/CristianLazoQuispe/dictate-anywhere/blob/main/docs/installation.md).
 
