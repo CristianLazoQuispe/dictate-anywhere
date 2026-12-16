@@ -1,51 +1,132 @@
-name: release
+# On a version tag (v0.2.0, v0.3.0rc1, ...): check that the tag matches the package version, build and check the
+# sdist and wheel, smoke-test the wheel, and publish a GitHub Release whose notes are the matching CHANGELOG section.
+#
+#   git tag -a v0.2.0 -m "dictate-anywhere 0.2.0" && git push origin v0.2.0
+#
+# PyPI is NOT published on tag pushes. Publishing is a manual run of this workflow ("Run workflow", use the tag,
+# choose `testpypi` or `pypi`) and only works when the repository variable PYPI_PUBLISHING_ENABLED is `true`.
+# `pypi` uploads to TestPyPI first, then to PyPI. Both use Trusted Publishing (OIDC): no API token is stored here.
+# See docs/contributing.md#releasing.
+name: Release
 
-# When a GitHub release is published: build once, publish to TestPyPI, then to PyPI only if TestPyPI succeeded.
-# Both use PyPI trusted publishing (no token stored here), with the `testpypi` and `pypi` environments.
 on:
-  release:
-    types: [published]
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: "Publish the built distributions to (pypi = TestPyPI first, then PyPI)"
+        type: choice
+        options: [none, testpypi, pypi]
+        default: none
+
+permissions:
+  contents: read
 
 jobs:
   build:
-    runs-on: macos-latest
+    name: Build distributions
+    runs-on: macos-latest  # the wheel's dependencies (MLX) install only on Apple Silicon
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v5
+      - name: Tag must match the version in pyproject.toml
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          version=$(uv run --no-project python -c "import tomllib; print(tomllib.load(open('pyproject.toml', 'rb'))['project']['version'])")
+          if [ "v${version}" != "${GITHUB_REF_NAME}" ]; then
+            echo "::error::tag ${GITHUB_REF_NAME} does not match pyproject version ${version}"
+            exit 1
+          fi
       - run: uv build
+      - run: uvx twine check --strict dist/*
+      - name: No direct-URL dependencies in the metadata (PyPI rejects them)
+        run: |
+          unzip -p dist/*.whl '*.dist-info/METADATA' > "$RUNNER_TEMP/METADATA"
+          if grep -E '^Requires-Dist: .*@ *(git\+|https?://|file:)' "$RUNNER_TEMP/METADATA"; then exit 1; fi
+      - name: Smoke test the wheel
+        run: |
+          uv venv "$RUNNER_TEMP/venv"
+          uv pip install --python "$RUNNER_TEMP/venv/bin/python" dist/*.whl
+          "$RUNNER_TEMP/venv/bin/dictate" --version
+          "$RUNNER_TEMP/venv/bin/dictate" --help
+          "$RUNNER_TEMP/venv/bin/python" -c "from dictate.integrations import install_plugin, install_skill; import tempfile, pathlib; d = pathlib.Path(tempfile.mkdtemp()); print(install_plugin(d), install_skill(d))"
       - uses: actions/upload-artifact@v4
         with:
           name: dist
           path: dist/
 
-  testpypi:
+  github-release:
+    name: GitHub Release
     needs: build
-    runs-on: macos-latest
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
+      - name: Release notes from CHANGELOG.md
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          awk -v ver="$version" '/^## \[/ { if (p) exit; p = index($0, "## [" ver "]") == 1; next } p' \
+            CHANGELOG.md > "$RUNNER_TEMP/notes.md"
+          if [ ! -s "$RUNNER_TEMP/notes.md" ]; then
+            echo "::warning::no '## [$version]' section in CHANGELOG.md"
+            echo "See [CHANGELOG.md](CHANGELOG.md)." > "$RUNNER_TEMP/notes.md"
+          fi
+          cat "$RUNNER_TEMP/notes.md"
+      - name: Create the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          prerelease=()
+          if [[ "${GITHUB_REF_NAME#v}" =~ (a|b|rc|\.dev)[0-9]*$ ]]; then prerelease=(--prerelease); fi
+          gh release create "$GITHUB_REF_NAME" dist/* --verify-tag --title "dictate-anywhere $GITHUB_REF_NAME" \
+            --notes-file "$RUNNER_TEMP/notes.md" "${prerelease[@]}"
+
+  # Manual only (workflow_dispatch input), and only with PYPI_PUBLISHING_ENABLED=true.
+  # TestPyPI always runs first; `pypi` additionally needs a release tag.
+  testpypi:
+    name: Publish to TestPyPI
+    needs: build
+    if: >-
+      github.event_name == 'workflow_dispatch' && vars.PYPI_PUBLISHING_ENABLED == 'true' &&
+      (inputs.publish == 'testpypi' || inputs.publish == 'pypi')
+    runs-on: ubuntu-latest
     environment:
       name: testpypi
       url: https://test.pypi.org/p/dictate-anywhere
     permissions:
-      id-token: write  # trusted publishing
+      id-token: write
     steps:
       - uses: actions/download-artifact@v4
         with:
           name: dist
           path: dist/
-      - uses: astral-sh/setup-uv@v5
-      - run: uv publish --trusted-publishing always --publish-url https://test.pypi.org/legacy/ --check-url https://test.pypi.org/simple/
+      - uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          repository-url: https://test.pypi.org/legacy/
+          skip-existing: true
 
   pypi:
-    needs: testpypi
-    runs-on: macos-latest
+    name: Publish to PyPI
+    needs: [build, testpypi]
+    if: >-
+      github.event_name == 'workflow_dispatch' && vars.PYPI_PUBLISHING_ENABLED == 'true' &&
+      inputs.publish == 'pypi' && startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
     environment:
       name: pypi
       url: https://pypi.org/p/dictate-anywhere
     permissions:
-      id-token: write  # trusted publishing
+      id-token: write
     steps:
       - uses: actions/download-artifact@v4
         with:
           name: dist
           path: dist/
-      - uses: astral-sh/setup-uv@v5
-      - run: uv publish --trusted-publishing always
+      - uses: pypa/gh-action-pypi-publish@release/v1
