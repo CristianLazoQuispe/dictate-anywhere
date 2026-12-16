@@ -17,13 +17,18 @@ The installer:
 
 Run it again to upgrade after a `git pull`.
 
-## By hand
+## From PyPI
+
+Only the `dictate` command, without the menu bar icon or the Claude Code skill:
 
 ```bash
-uv tool install git+https://github.com/CristianLazoQuispe/dictate-anywhere.git
+uv tool install dictate-anywhere
 dictate download
 dictate on
 ```
+
+Upgrade with `uv tool upgrade dictate-anywhere`. To install the latest unreleased code, use
+`uv tool install git+https://github.com/CristianLazoQuispe/dictate-anywhere.git` instead.
 
 ## Permissions
 

@@ -5,11 +5,6 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
-### Added
-
-- Community files: contributing guide, code of conduct, security policy, issue and pull request templates.
-- Release workflow that publishes to PyPI when a GitHub release is published.
-
 ## [0.1.0] - 2026-12-16
 
 ### Added
@@ -20,6 +15,8 @@ All notable changes to this project are documented here. The format follows
 - `dictate` CLI: `on`, `off`, `status`, `watch`, `run`, `download`, `bar-off`; launchd background agent.
 - SwiftBar menu bar plugin, Claude Code skill and one-command installer.
 - Configuration through `DICTATE_MODEL`, `DICTATE_LANGUAGE`, `DICTATE_PROMPT` and `DICTATE_HOME`.
+- Published on PyPI: `uv tool install dictate-anywhere`.
+- Contributing guide, code of conduct, security policy, issue and pull request templates.
 
 [Unreleased]: https://github.com/CristianLazoQuispe/dictate-anywhere/compare/v0.1.0...HEAD
 [0.1.0]: https://github.com/CristianLazoQuispe/dictate-anywhere/releases/tag/v0.1.0
