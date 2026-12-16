@@ -12,9 +12,9 @@ Whisper runs locally on Apple Silicon: private, offline and free.
 ![Python](https://img.shields.io/badge/python-3.12%2B-3776AB?logo=python&logoColor=white)
 ![Whisper](https://img.shields.io/badge/Whisper-large--v3--turbo-412991)
 ![Offline](https://img.shields.io/badge/audio-never%20leaves%20your%20Mac-2ea44f)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](https://github.com/CristianLazoQuispe/dictate-anywhere/blob/main/LICENSE)
 
-[Quick start](#-quick-start) · [How it works](#-how-it-works) · [Use](#-use) · [Docs](docs/README.md)
+[Quick start](#-quick-start) · [How it works](#-how-it-works) · [Use](#-use) · [Docs](https://github.com/CristianLazoQuispe/dictate-anywhere/blob/main/docs/README.md)
 
 </div>
 
@@ -57,8 +57,10 @@ scripts/install.sh   # CLI + Whisper model + menu bar icon + Claude Code skill
 dictate on
 ```
 
+Only want the command? `uv tool install dictate-anywhere && dictate download && dictate on`.
+
 Grant **Microphone**, **Accessibility** and **Input Monitoring** to the Python the installer prints, then
-`dictate off && dictate on`. Details in [Installation](docs/installation.md).
+`dictate off && dictate on`. Details in [Installation](https://github.com/CristianLazoQuispe/dictate-anywhere/blob/main/docs/installation.md).
 
 > **Requires** macOS on Apple Silicon (M1 or newer), [uv](https://docs.astral.sh/uv/) and ~1.5 GB for the model.
 > [SwiftBar](https://swiftbar.app) is optional, for the menu bar icon.
@@ -87,7 +89,7 @@ flowchart LR
 | 🌍 **Multilingual** | Detects the language per phrase, or pin one; teach it your jargon with a prompt |
 | 🧩 **Agent skill** | A Claude Code skill to start, stop and troubleshoot it by just asking |
 
-Built with a clean **hexagonal architecture**. See [Architecture](docs/architecture.md).
+Built with a clean **hexagonal architecture**. See [Architecture](https://github.com/CristianLazoQuispe/dictate-anywhere/blob/main/docs/architecture.md).
 
 ## 🎛️ Use
 
@@ -110,19 +112,31 @@ The menu bar shows ⚫ off · ⚪ ready · 🔴 recording · 🟡 transcribing. 
 
 ## 📚 Documentation
 
-Start at the **[docs index](docs/README.md)**, or jump straight in:
+Start at the **[docs index](https://github.com/CristianLazoQuispe/dictate-anywhere/blob/main/docs/README.md)**, or jump straight in:
 
 | Guide | |
 |---|---|
-| [Installation](docs/installation.md) | Install, permissions, upgrade, uninstall |
-| [Usage](docs/usage.md) | Controls, commands, workflows, menu bar, agent skill |
-| [Configuration](docs/configuration.md) | Model, language, vocabulary prompt |
-| [Architecture](docs/architecture.md) | Ports and adapters, how a phrase flows, design decisions |
-| [Troubleshooting](docs/troubleshooting.md) | Common problems and their fixes |
-| [Contributing](docs/contributing.md) | Branches, development setup, tests |
+| [Installation](https://github.com/CristianLazoQuispe/dictate-anywhere/blob/main/docs/installation.md) | Install, permissions, upgrade, uninstall |
+| [Usage](https://github.com/CristianLazoQuispe/dictate-anywhere/blob/main/docs/usage.md) | Controls, commands, workflows, menu bar, agent skill |
+| [Configuration](https://github.com/CristianLazoQuispe/dictate-anywhere/blob/main/docs/configuration.md) | Model, language, vocabulary prompt |
+| [Architecture](https://github.com/CristianLazoQuispe/dictate-anywhere/blob/main/docs/architecture.md) | Ports and adapters, how a phrase flows, design decisions |
+| [Troubleshooting](https://github.com/CristianLazoQuispe/dictate-anywhere/blob/main/docs/troubleshooting.md) | Common problems and their fixes |
+| [Contributing](https://github.com/CristianLazoQuispe/dictate-anywhere/blob/main/docs/contributing.md) | Branches, development setup, tests |
+
+## 🤝 Contributing
+
+Contributions are very welcome, from a typo fix to a Linux port. The hexagonal design means most ideas are a single
+new adapter: a different hotkey, another speech model, another operating system.
+
+- 💬 Questions, ideas and *show and tell* go to [Discussions](https://github.com/CristianLazoQuispe/dictate-anywhere/discussions)
+- 🐛 Bugs and feature requests go to [Issues](https://github.com/CristianLazoQuispe/dictate-anywhere/issues/new/choose)
+- 🌱 New here? Look for [`good first issue`](https://github.com/CristianLazoQuispe/dictate-anywhere/labels/good%20first%20issue)
+
+Read [CONTRIBUTING.md](https://github.com/CristianLazoQuispe/dictate-anywhere/blob/main/CONTRIBUTING.md) to get started. If dictate-anywhere saves you typing, a ⭐ helps others find
+it.
 
 ## 📄 License
 
-[MIT](LICENSE) © Cristian Lazo Quispe
+[MIT](https://github.com/CristianLazoQuispe/dictate-anywhere/blob/main/LICENSE) © Cristian Lazo Quispe
 
 [MLX]: https://github.com/ml-explore/mlx

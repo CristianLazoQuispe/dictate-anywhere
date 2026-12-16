@@ -1,0 +1,18 @@
+name: release
+
+# Publishes to PyPI when a GitHub release is published, through PyPI trusted publishing (no token stored here).
+on:
+  release:
+    types: [published]
+
+jobs:
+  pypi:
+    runs-on: macos-latest
+    environment: pypi
+    permissions:
+      id-token: write  # trusted publishing
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv build
+      - run: uv publish --trusted-publishing always

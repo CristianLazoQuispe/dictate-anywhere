@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 💬 Questions and ideas
+    url: https://github.com/CristianLazoQuispe/dictate-anywhere/discussions
+    about: Ask how to do something, or share how you use dictate-anywhere
+  - name: 🔒 Security vulnerability
+    url: https://github.com/CristianLazoQuispe/dictate-anywhere/security/advisories/new
+    about: Report it privately, not in a public issue
