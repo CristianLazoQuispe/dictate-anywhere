@@ -50,3 +50,11 @@ See [Architecture](architecture.md). In short:
 - A new rule about keys or timing → `domain/trigger.py`, with a test in `tests/test_push_to_talk.py`.
 - A new step in the flow → `application/dictation.py`, tested with fakes in `tests/test_dictation.py`.
 - A new model, hotkey or output → a new adapter implementing the existing port, wired in `bootstrap.py`.
+
+## Releasing
+
+1. Bump `version` in `pyproject.toml` and `__version__` in `src/dictate/__init__.py`, and move the `Unreleased`
+   entries of `CHANGELOG.md` under the new version. Merge into `develop`, then `develop` into `main`.
+2. Publish a GitHub release on `main` with tag `vX.Y.Z`.
+3. The `release` workflow builds the package, publishes it to TestPyPI and, only if that worked, to PyPI. Both use
+   trusted publishing through the `testpypi` and `pypi` environments.

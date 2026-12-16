@@ -1,18 +1,51 @@
 name: release
 
-# Publishes to PyPI when a GitHub release is published, through PyPI trusted publishing (no token stored here).
+# When a GitHub release is published: build once, publish to TestPyPI, then to PyPI only if TestPyPI succeeded.
+# Both use PyPI trusted publishing (no token stored here), with the `testpypi` and `pypi` environments.
 on:
   release:
     types: [published]
 
 jobs:
-  pypi:
+  build:
     runs-on: macos-latest
-    environment: pypi
-    permissions:
-      id-token: write  # trusted publishing
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v5
       - run: uv build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/
+
+  testpypi:
+    needs: build
+    runs-on: macos-latest
+    environment:
+      name: testpypi
+      url: https://test.pypi.org/p/dictate-anywhere
+    permissions:
+      id-token: write  # trusted publishing
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
+      - uses: astral-sh/setup-uv@v5
+      - run: uv publish --trusted-publishing always --publish-url https://test.pypi.org/legacy/ --check-url https://test.pypi.org/simple/
+
+  pypi:
+    needs: testpypi
+    runs-on: macos-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/p/dictate-anywhere
+    permissions:
+      id-token: write  # trusted publishing
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
+      - uses: astral-sh/setup-uv@v5
       - run: uv publish --trusted-publishing always
