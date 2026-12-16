@@ -5,6 +5,14 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-16
+
+### Added
+
+- `dictate bar-on` adds the menu bar icon and `dictate skill-install` the Claude Code skill, also when installed from
+  PyPI: both now ship inside the package.
+- Releases go to TestPyPI first, then to PyPI.
+
 ## [0.1.0] - 2026-12-16
 
 ### Added
@@ -18,5 +26,6 @@ All notable changes to this project are documented here. The format follows
 - Published on PyPI: `uv tool install dictate-anywhere`.
 - Contributing guide, code of conduct, security policy, issue and pull request templates.
 
-[Unreleased]: https://github.com/CristianLazoQuispe/dictate-anywhere/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/CristianLazoQuispe/dictate-anywhere/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/CristianLazoQuispe/dictate-anywhere/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/CristianLazoQuispe/dictate-anywhere/releases/tag/v0.1.0

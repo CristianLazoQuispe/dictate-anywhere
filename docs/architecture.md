@@ -48,6 +48,7 @@ flowchart LR
 | Adapters | `src/dictate/adapters/` | application, domain, third-party libraries | One class per port, plus the hotkey listener |
 | Composition root | `src/dictate/bootstrap.py` | everything | Builds the adapters and wires them into `Dictation` |
 | Entry points | `src/dictate/cli.py`, `src/dictate/service.py` | config, bootstrap | Command line and launchd agent management |
+| Extras | `src/dictate/integrations/` | standard library | Menu bar plugin and Claude Code skill shipped in the package, and their installers |
 
 Dependencies point inwards only: nothing in `domain` or `application` imports an adapter or an audio, ML or keyboard
 library.
