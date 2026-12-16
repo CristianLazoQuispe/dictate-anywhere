@@ -5,6 +5,12 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- `dictate bar-on` adds the menu bar icon and `dictate skill-install` the Claude Code skill, also when installed from
+  PyPI: both now ship inside the package.
+- Releases go to TestPyPI first, then to PyPI.
+
 ## [0.1.0] - 2026-12-16
 
 ### Added

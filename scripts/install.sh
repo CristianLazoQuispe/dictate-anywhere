@@ -15,18 +15,16 @@ dictate=$(uv tool dir --bin)/dictate
 echo "==> Downloading the Whisper model (about 1.5 GB, once)"
 "$dictate" download
 
-plugins=$(defaults read com.ameba.SwiftBar PluginDirectory 2>/dev/null || true)
-if [[ -n $plugins ]]; then
-  echo "==> Linking the SwiftBar plugin into $plugins"
-  ln -sf "$repo/integrations/swiftbar/dictate.1s.sh" "$plugins/dictate.1s.sh"
+if [[ -n $(defaults read com.ameba.SwiftBar PluginDirectory 2>/dev/null) ]]; then
+  echo "==> Adding the menu bar icon"
+  "$dictate" bar-on
 else
-  echo "==> SwiftBar not set up; for a menu bar icon: brew install --cask swiftbar, then run this again"
+  echo "==> SwiftBar not set up; for a menu bar icon: brew install --cask swiftbar, open it once, then: dictate bar-on"
 fi
 
 if [[ -d $HOME/.claude ]]; then
-  echo "==> Linking the Claude Code skill into ~/.claude/skills/dictate"
-  mkdir -p "$HOME/.claude/skills"
-  ln -sfn "$repo/integrations/claude-code/dictate" "$HOME/.claude/skills/dictate"
+  echo "==> Installing the Claude Code skill"
+  "$dictate" skill-install
 fi
 
 cat <<EOF

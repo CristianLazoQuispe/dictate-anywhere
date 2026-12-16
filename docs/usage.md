@@ -43,13 +43,15 @@ stateDiagram-v2
 | `dictate watch` | `status`, repainted live; Ctrl+C to leave |
 | `dictate run` | Run in the foreground, in this terminal (stop the agent first) |
 | `dictate download` | Download the model; needed once per machine |
+| `dictate bar-on` | Add the menu bar icon to SwiftBar and open it |
 | `dictate bar-off` | Close the SwiftBar menu bar app; dictate keeps running |
+| `dictate skill-install` | Install the Claude Code skill into `~/.claude/skills/dictate` |
 
 Logs go to `~/.cache/dictate/log`; the current state, to `~/.cache/dictate/state`.
 
 ## Menu bar
 
-With SwiftBar and the plugin linked (see [Installation](installation.md)), the menu bar shows:
+With SwiftBar and `dictate bar-on` (see [Installation](installation.md)), the menu bar shows:
 
 | Icon | Meaning |
 |---|---|
@@ -62,6 +64,7 @@ Its menu has **Start** / **Stop**.
 
 ## Agent skill
 
-`integrations/claude-code/dictate/SKILL.md` teaches Claude Code (and any agent that reads `SKILL.md` skills) to start,
-stop, check and troubleshoot dictate. The installer links it into `~/.claude/skills/dictate`; then ask things like
+`src/dictate/integrations/claude-code/dictate/SKILL.md` teaches Claude Code (and any agent that reads `SKILL.md`
+skills) to start, stop, check and troubleshoot dictate. `dictate skill-install` (or the installer) copies it into
+`~/.claude/skills/dictate`; then ask things like
 *"turn on dictation"* or *"dictation is not typing anything"*.

@@ -12,19 +12,19 @@ The installer:
 
 1. Installs the `dictate` command with `uv tool install` (into `~/.local/bin`).
 2. Downloads the Whisper model into the Hugging Face cache (about 1.5 GB, once).
-3. Links the [SwiftBar](https://swiftbar.app) plugin, if SwiftBar is set up.
-4. Links the Claude Code skill into `~/.claude/skills/dictate`, if `~/.claude` exists.
+3. Adds the menu bar icon with `dictate bar-on`, if [SwiftBar](https://swiftbar.app) is set up.
+4. Installs the Claude Code skill with `dictate skill-install`, if `~/.claude` exists.
 
 Run it again to upgrade after a `git pull`.
 
 ## From PyPI
 
-Only the `dictate` command, without the menu bar icon or the Claude Code skill:
-
 ```bash
 uv tool install dictate-anywhere
 dictate download
 dictate on
+dictate bar-on          # optional: menu bar icon (needs SwiftBar, see below)
+dictate skill-install   # optional: Claude Code skill
 ```
 
 Upgrade with `uv tool upgrade dictate-anywhere`. To install the latest unreleased code, use
@@ -56,8 +56,11 @@ dictate off && dictate on
 
 ```bash
 brew install --cask swiftbar
-scripts/install.sh   # links the plugin now that SwiftBar has a plugin folder
+open -a SwiftBar     # once: choose a folder for plugins
+dictate bar-on
 ```
+
+Run `dictate bar-on` again after upgrading to refresh the plugin.
 
 ## Uninstall
 
