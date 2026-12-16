@@ -1,0 +1,48 @@
+# Contributing
+
+## Branches
+
+```mermaid
+gitGraph
+    commit id: "release"
+    branch develop
+    checkout develop
+    branch experiment
+    checkout experiment
+    commit id: "try an idea"
+    commit id: "refine it"
+    checkout develop
+    merge experiment id: "PR: experiment → develop"
+    checkout main
+    merge develop id: "PR: develop → main"
+```
+
+| Branch | Purpose | Merges into |
+|---|---|---|
+| `main` | Released, always installable | — |
+| `develop` | Integration of finished work | `main`, by pull request |
+| `experiment` | Day-to-day work and trials | `develop`, by pull request |
+
+Work on `experiment` (or a short-lived `feat/…` / `fix/…` branch off it), open a pull request into `develop`, and
+promote `develop` to `main` by pull request when it is ready to release. CI must pass before merging.
+
+Commits follow [Conventional Commits](https://www.conventionalcommits.org): `feat:`, `fix:`, `docs:`, `refactor:`,
+`test:`, `chore:`.
+
+## Development setup
+
+```bash
+uv sync                    # creates .venv with the runtime and dev dependencies
+uv run pytest              # tests: no microphone, model or keyboard needed
+uv run ruff check          # lint
+uv run ruff format         # format
+uv run dictate run         # try your change in the foreground (stop the agent first: dictate off)
+```
+
+## Where a change goes
+
+See [Architecture](architecture.md). In short:
+
+- A new rule about keys or timing → `domain/trigger.py`, with a test in `tests/test_push_to_talk.py`.
+- A new step in the flow → `application/dictation.py`, tested with fakes in `tests/test_dictation.py`.
+- A new model, hotkey or output → a new adapter implementing the existing port, wired in `bootstrap.py`.
