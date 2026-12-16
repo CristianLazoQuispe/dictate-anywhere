@@ -23,12 +23,12 @@ Whisper runs locally on Apple Silicon: private, offline and free.
 ## ✨ One key, every app
 
 ```mermaid
-flowchart LR
-    YOU(["🗣️ You<br/>hold Control"]) --> DICTATE{{"🎙️ dictate-anywhere<br/>Whisper on your Mac"}}
-    DICTATE --> AGENTS["🤖 Coding agents<br/>Claude Code · Cursor · Codex"]
-    DICTATE --> NOTES["📝 Notes<br/>Obsidian · Notion · Apple Notes"]
-    DICTATE --> STUDY["📚 Studying<br/>summaries · flashcards"]
-    DICTATE --> CHAT["💬 Everything else<br/>Slack · email · browser"]
+flowchart TB
+    YOU(["🗣️ Hold Control and speak"]) --> DICTATE{{"🎙️ dictate-anywhere"}}
+    DICTATE --> AGENTS["🤖 Coding agents"]
+    DICTATE --> NOTES["📝 Notes"]
+    DICTATE --> STUDY["📚 Studying"]
+    DICTATE --> CHAT["💬 Chat & email"]
 
     classDef you fill:#fde68a,stroke:#b45309,color:#1f2937
     classDef core fill:#c7d2fe,stroke:#4338ca,color:#1f2937,stroke-width:2px
@@ -43,10 +43,10 @@ doesn't plug into any app: it **types into it**. So it works with every editor, 
 
 | | |
 |---|---|
-| 🤖 **Vibe coding** | Explain the change to your agent out loud instead of typing a long prompt |
-| 📝 **Notes** | Capture ideas, meeting notes and to-dos as you think them |
+| 🤖 **Coding agents** | Claude Code, Cursor, Codex: explain the change out loud instead of typing a long prompt |
+| 📝 **Notes** | Obsidian, Notion, Apple Notes: capture ideas, meeting notes and to-dos as you think them |
 | 📚 **Studying** | Explain a chapter back in your own words; the transcript is your summary |
-| 💬 **Everyday writing** | Reply to messages and emails without the keyboard |
+| 💬 **Chat & email** | Slack, mail, the browser: reply and write without the keyboard |
 
 ## 🚀 Quick start
 
