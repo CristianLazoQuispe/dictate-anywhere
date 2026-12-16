@@ -53,8 +53,28 @@ See [Architecture](architecture.md). In short:
 
 ## Releasing
 
-1. Bump `version` in `pyproject.toml` and `__version__` in `src/dictate/__init__.py`, and move the `Unreleased`
-   entries of `CHANGELOG.md` under the new version. Merge into `develop`, then `develop` into `main`.
-2. Publish a GitHub release on `main` with tag `vX.Y.Z`.
-3. The `release` workflow builds the package, publishes it to TestPyPI and, only if that worked, to PyPI. Both use
-   trusted publishing through the `testpypi` and `pypi` environments.
+Releases follow [`.github/workflows/release.yml`](../.github/workflows/release.yml). A tag builds and checks the
+package and creates the GitHub release; publishing to PyPI is a separate, manual step that uses
+[Trusted Publishing](https://docs.pypi.org/trusted-publishers/), so no token is stored anywhere.
+
+```mermaid
+flowchart LR
+    TAG["git push tag vX.Y.Z"] --> BUILD["Build, check and<br/>smoke-test the wheel"] --> REL["GitHub release<br/>(notes from CHANGELOG)"]
+    RUN["Run workflow<br/>publish = pypi"] --> BUILD2["Build"] --> TEST["TestPyPI"] --> PYPI["PyPI"]
+```
+
+1. Move the `Unreleased` entries of `CHANGELOG.md` to `## [X.Y.Z] - YYYY-MM-DD` and set the version in
+   `pyproject.toml` and `src/dictate/__init__.py`. Merge into `develop`, then `develop` into `main`.
+2. Tag `main`: `git tag -a vX.Y.Z -m "dictate-anywhere X.Y.Z" && git push origin vX.Y.Z`. The workflow checks that
+   the tag matches the version, builds, runs `twine check`, smoke-tests the wheel and creates the GitHub release.
+3. Actions → *Release* → *Run workflow*, **use workflow from** the tag `vX.Y.Z`, `publish` = `testpypi`. Check it:
+
+   ```bash
+   uvx --index-url https://test.pypi.org/simple/ --extra-index-url https://pypi.org/simple/ --index-strategy unsafe-best-match --from dictate-anywhere==X.Y.Z dictate --version
+   ```
+
+4. Run it again from the same tag with `publish` = `pypi`: TestPyPI first (already there, skipped), then PyPI.
+   A version can be uploaded only once; fix mistakes with a new version.
+
+Publishing runs only while the repository variable `PYPI_PUBLISHING_ENABLED` is `true`. The pending publishers on
+pypi.org and test.pypi.org use workflow `release.yml` with environments `pypi` and `testpypi`.
