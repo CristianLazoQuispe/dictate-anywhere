@@ -21,6 +21,12 @@ dependencies = [
     "webrtcvad-wheels",
 ]
 
+[project.urls]
+Homepage = "https://github.com/CristianLazoQuispe/dictate-anywhere"
+Documentation = "https://github.com/CristianLazoQuispe/dictate-anywhere/blob/main/docs/README.md"
+Issues = "https://github.com/CristianLazoQuispe/dictate-anywhere/issues"
+Changelog = "https://github.com/CristianLazoQuispe/dictate-anywhere/blob/main/CHANGELOG.md"
+
 [project.scripts]
 dictate = "dictate.cli:main"
 

@@ -1,0 +1,42 @@
+name: 🐛 Bug report
+description: Something does not work as described in the docs
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting! Please check [Troubleshooting](https://github.com/CristianLazoQuispe/dictate-anywhere/blob/main/docs/troubleshooting.md) first: most problems are macOS permissions.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you did, what you expected and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: status
+    attributes:
+      label: Output of `dictate status`
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Last lines of the log
+      description: "`tail -n 50 ~/.cache/dictate/log` (remove anything private you dictated)"
+      render: text
+  - type: input
+    id: version
+    attributes:
+      label: dictate version
+      description: "`dictate --version`"
+    validations:
+      required: true
+  - type: input
+    id: mac
+    attributes:
+      label: Mac and macOS version
+      placeholder: MacBook Pro M3, macOS 26.1
+    validations:
+      required: true
