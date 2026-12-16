@@ -1,6 +1,6 @@
 [project]
 name = "dictate-anywhere"
-version = "0.1.0"
+version = "0.2.0"
 description = "Voice input for everything on your Mac: hold Control, speak, and local Whisper types at your cursor. For coding agents (Claude Code, Cursor, Codex), vibe coding, notes and studying."
 readme = "README.md"
 requires-python = ">=3.12"
