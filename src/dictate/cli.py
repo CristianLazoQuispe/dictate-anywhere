@@ -3,6 +3,7 @@
 import argparse
 import subprocess
 import time
+from pathlib import Path
 
 from dictate import __version__
 from dictate.config import Settings
@@ -22,7 +23,9 @@ def main(argv: list[str] | None = None) -> None:
     commands.add_parser("watch", help="live status line; Ctrl+C to leave")
     commands.add_parser("run", help="run in the foreground, in this terminal")
     commands.add_parser("download", help="download the Whisper model (once, before the first 'on')")
+    commands.add_parser("bar-on", help="add the menu bar icon (needs SwiftBar) and open it")
     commands.add_parser("bar-off", help="close the SwiftBar menu bar app; dictate keeps running")
+    commands.add_parser("skill-install", help="install the Claude Code skill into ~/.claude/skills")
     args = parser.parse_args(argv)
     settings = Settings.from_env()
 
@@ -35,6 +38,22 @@ def main(argv: list[str] | None = None) -> None:
             from dictate.adapters.whisper import download
 
             print(f"model at {download(settings.model)}")
+        case "bar-on":
+            from dictate.integrations import install_plugin, swiftbar_plugin_dir
+
+            plugin_dir = swiftbar_plugin_dir()
+            if plugin_dir is None:
+                raise SystemExit(
+                    "SwiftBar is not set up: brew install --cask swiftbar, open it once and choose a plugin folder, "
+                    "then run 'dictate bar-on' again"
+                )
+            print(f"menu bar plugin at {install_plugin(plugin_dir)}")
+            _open_menu_bar()
+            subprocess.run(["open", "-g", "swiftbar://refreshallplugins"], capture_output=True)
+        case "skill-install":
+            from dictate.integrations import install_skill
+
+            print(f"Claude Code skill at {install_skill(Path.home() / '.claude' / 'skills')}")
         case "bar-off":
             closed = subprocess.run(["pkill", "-x", "SwiftBar"]).returncode == 0
             print("SwiftBar closed" if closed else "SwiftBar was not running")

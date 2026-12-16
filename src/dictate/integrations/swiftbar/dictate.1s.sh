@@ -1,7 +1,7 @@
 #!/bin/zsh
 # <xbar.title>dictate</xbar.title>
 # <xbar.desc>State of local push-to-talk dictation, refreshed every second.</xbar.desc>
-# SwiftBar plugin: symlink it into the SwiftBar plugin folder (scripts/install.sh does it).
+# SwiftBar plugin: `dictate bar-on` copies it into the SwiftBar plugin folder.
 dictate=${DICTATE_BIN:-$HOME/.local/bin/dictate}  # SwiftBar runs plugins with a minimal PATH
 line=$($dictate status)
 case $line in
