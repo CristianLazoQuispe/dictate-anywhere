@@ -2,12 +2,12 @@ name: ci
 
 on:
   push:
-    branches: [main]
+    branches: [main, develop, experiment]
   pull_request:
 
 jobs:
   test:
-    runs-on: macos-14  # Apple Silicon: mlx only installs there
+    runs-on: macos-latest  # Apple Silicon: mlx only installs there
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v5
