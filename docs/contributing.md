@@ -23,8 +23,12 @@ gitGraph
 | `develop` | Integration of finished work | `main`, by pull request |
 | `experiment` | Day-to-day work and trials | `develop`, by pull request |
 
-Work on `experiment` (or a short-lived `feat/…` / `fix/…` branch off it), open a pull request into `develop`, and
-promote `develop` to `main` by pull request when it is ready to release. CI must pass before merging.
+- **Contributors**: fork the repo, branch off `develop` (`feat/…`, `fix/…`, `docs/…`) and open a pull request into
+  `develop`. See [CONTRIBUTING.md](../CONTRIBUTING.md).
+- **Maintainer**: works on `experiment` (or a short-lived branch off it) and opens pull requests into `develop`.
+- `develop` is promoted to `main` by pull request when it is ready to release.
+
+`main` and `develop` are protected: changes land only through pull requests, and CI must pass before merging.
 
 Commits follow [Conventional Commits](https://www.conventionalcommits.org): `feat:`, `fix:`, `docs:`, `refactor:`,
 `test:`, `chore:`.
