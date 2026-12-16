@@ -51,7 +51,8 @@ Logs go to `~/.cache/dictate/log`; the current state, to `~/.cache/dictate/state
 
 ## Menu bar
 
-With SwiftBar and `dictate bar-on` (see [Installation](installation.md)), the menu bar shows:
+With SwiftBar and `dictate bar-on` (see [Installation](installation.md)), the menu bar shows the icon followed by
+`dictate` (for example `⚪ dictate`):
 
 | Icon | Meaning |
 |---|---|
