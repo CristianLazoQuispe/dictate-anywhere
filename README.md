@@ -60,7 +60,7 @@ dictate on
 Or from PyPI: `uv tool install dictate-anywhere && dictate download && dictate on`, then `dictate bar-on` for the
 menu bar icon and `dictate skill-install` for the Claude Code skill.
 
-Grant **Microphone**, **Accessibility** and **Input Monitoring** to the Python the installer prints, then
+Grant **Microphone**, **Accessibility** and **Input Monitoring** to `uv` (`~/.local/bin/uv`), then
 `dictate off && dictate on`. Details in [Installation](https://github.com/CristianLazoQuispe/dictate-anywhere/blob/main/docs/installation.md).
 
 > **Requires** macOS on Apple Silicon (M1 or newer), [uv](https://docs.astral.sh/uv/) and ~1.5 GB for the model.

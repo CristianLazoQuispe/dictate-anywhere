@@ -336,7 +336,7 @@ nvtx = [
 
 [[package]]
 name = "dictate-anywhere"
-version = "0.2.1"
+version = "0.2.2"
 source = { editable = "." }
 dependencies = [
     { name = "mlx-whisper" },

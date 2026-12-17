@@ -3,6 +3,7 @@
 import os
 import plistlib
 import re
+import shutil
 import subprocess
 import sys
 import time
@@ -21,6 +22,18 @@ DESCRIPTIONS = {
     State.HANDS_FREE: "● recording hands-free: tap Control to stop",
     State.TRANSCRIBING: "transcribing",
 }
+
+
+def launch_command() -> list[str]:
+    """The command launchd runs.
+
+    macOS gives Accessibility and Input Monitoring to the program launchd starts. For a `uv tool install` that is
+    `uv`, so the permissions survive upgrades and Python updates, and a Mac that already trusts `uv` needs nothing new.
+    """
+    uv = shutil.which("uv", path=os.pathsep.join([os.environ.get("PATH", ""), str(Path.home() / ".local/bin")]))
+    if uv and (Path(sys.prefix) / "uv-receipt.toml").exists():  # uv writes the receipt into every tool it installs
+        return [uv, "tool", "run", "--offline", "--from", "dictate-anywhere", "dictate", "run"]
+    return [sys.executable, "-m", "dictate", "run"]
 
 
 class Agent:
@@ -79,7 +92,7 @@ class Agent:
             plistlib.dump(
                 {
                     "Label": LABEL,
-                    "ProgramArguments": [sys.executable, "-m", "dictate", "run"],
+                    "ProgramArguments": launch_command(),
                     "EnvironmentVariables": env,
                     "RunAtLoad": True,
                     "KeepAlive": True,
