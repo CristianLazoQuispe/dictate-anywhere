@@ -32,8 +32,8 @@ Upgrade with `uv tool upgrade dictate-anywhere`. To install the latest unrelease
 
 ## Permissions
 
-macOS asks for these once. They belong to the Python that runs dictate, not to your terminal, because the background
-agent is started by launchd:
+macOS asks for these once. They belong to the program launchd starts, not to your terminal, because dictate runs as
+a background agent. With a `uv tool install` (the installer and PyPI instructions) that program is `uv`:
 
 | Permission | Why |
 |---|---|
@@ -41,16 +41,17 @@ agent is started by launchd:
 | Accessibility | Press ⌘V to paste the text |
 | Input Monitoring | See <kbd>Control</kbd> presses in any app |
 
-In **System Settings → Privacy & Security**, add the Python the installer prints, usually
-`~/.local/share/uv/tools/dictate-anywhere/bin/python` (⌘⇧G in the file picker lets you paste the path). Permissions
-are read when the process starts, so restart after granting them:
+macOS shows the Microphone prompt itself. For the other two, open **System Settings → Privacy & Security** and add
+`uv`, usually `~/.local/bin/uv` (`which uv` prints it; ⌘⇧G in the file picker lets you paste the path). If `uv` is
+already in both lists, there is nothing to do. Permissions are read when the process starts, so restart after
+granting them:
 
 ```bash
 dictate off && dictate on
 ```
 
-> If `uv` later replaces that Python (a new patch version), macOS sees a new binary and the permissions must be
-> granted again.
+> Installed some other way (pip in a virtual environment, for example), the agent runs that environment's Python, and
+> that Python is what you add.
 
 ## Menu bar icon (optional)
 
