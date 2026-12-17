@@ -31,10 +31,10 @@ cat <<EOF
 
 Done. Start it with:  dictate on
 
-The first time, macOS asks for Microphone access. Then add Accessibility and Input Monitoring for this Python
-in System Settings → Privacy & Security (use ⌘⇧G and paste the path):
+The first time, macOS asks for Microphone access. Then add Accessibility and Input Monitoring for uv
+in System Settings → Privacy & Security, unless it is already there (use ⌘⇧G and paste the path):
 
-  $(uv tool dir)/dictate-anywhere/bin/python
+  $(command -v uv)
 
 and restart:  dictate off && dictate on
 EOF

@@ -5,6 +5,11 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+
+- With a `uv tool install`, the agent starts through `uv`, so macOS keeps the Accessibility and Input Monitoring
+  permissions across upgrades and a Mac that already trusts `uv` needs no new permission.
+
 ## [0.2.1] - 2026-12-16
 
 ### Changed
